@@ -4,13 +4,19 @@ String getFulName(String firstName, String lastName) {
   return firstName + ' - ' + lastName;
 }
 
+//using dolar sign for concatenation
 String getCName(String firstName, String lastName) {
 return '$firstName ++ $lastName';
 }
 
 void doSomething(){
-  
+
 }
+
+//funtion shorthand
+String myName(String firstName, String lastName =>
+  '$firstName $lastName';
+
 void main() {
   var name = "Shaybah"; 
   name = "Ridwan";
