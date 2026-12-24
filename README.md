@@ -1,171 +1,315 @@
-Flutter Installation and Development Setup (Windows) 🚀
-Introduction
+Introduction to Dart 🚀
+Overview
 
-This README documents my journey setting up the Flutter development environment on Windows. It covers the installation of prerequisite software, Flutter SDK configuration, Android Studio setup, VS Code extensions, and some basic Flutter commands.
+This document contains my learning notes from an introductory lesson on Dart programming language.
 
-1. Download and Install Prerequisites
+Dart is a programming language developed by Google and commonly used with Flutter for building cross-platform applications.
 
-Before installing Flutter, I installed the following prerequisite software:
+In this lesson, I explored fundamental Dart concepts, including data types, variables, constants, functions, return values, and code formatting.
 
-Git for Windows
-Download and install the latest version of Git for Windows.
-Git is required for version control and managing Flutter projects.
-Visual Studio Code (VS Code)
-Download and install Visual Studio Code.
-VS Code serves as my code editor for writing, debugging, and managing Flutter applications.
-2. Install and Set Up Flutter SDK
+📚 Learning Objectives
 
-I followed the official Flutter installation documentation and selected Windows as my development platform.
+The key concepts covered in this lesson include:
 
-Step 1: Install the Flutter Extension
-Open VS Code.
-Press Ctrl + Shift + X to open the Extensions Marketplace.
-Search for Flutter.
-Click Install.
+Data types (integers, strings, lists, etc.)
+Variables
+final and const keywords
+Compile time and runtime
+Dart code formatting
+Functions
+Return values
+The void keyword
+Function shorthand (arrow functions)
+1. Data Types in Dart
 
-Note: Installing the Flutter extension automatically installs the Dart extension.
+Data types define the kind of values that can be stored in variables.
 
-Step 2: Download Flutter SDK Using VS Code
-Open the Command Palette using Ctrl + Shift + P.
-Type Flutter: New Project and select it.
-When prompted to locate the Flutter SDK, select Download SDK.
-Choose a suitable folder where Flutter will be installed.
-Click Clone Flutter.
-Wait for the SDK download and installation to complete.
-Click Add SDK to PATH when prompted.
-Step 3: Configure the Environment
+Some commonly used Dart data types include:
 
-After installing Flutter:
+Data Type	Description	Example
+int	Stores whole numbers	int age = 25;
+double	Stores decimal numbers	double price = 15.50;
+String	Stores text	String name = "John";
+bool	Stores true or false values	bool isActive = true;
+List	Stores an ordered collection of values	List<int> numbers = [1, 2, 3];
+Map	Stores key-value pairs	Map<String, int> scores = {'John': 90};
+Example
+dart
+void main() {
+  int age = 25;
+  double height = 1.75;
+  String name = "John";
+  bool isStudent = true;
 
-Close and reopen all terminal windows.
-Restart VS Code.
-Ensure Flutter has been added to the system PATH.
-Step 4: Select a Project Template
+  List<String> hobbies = ["Reading", "Coding"];
 
-After configuring the SDK, VS Code may prompt you to select a project template.
+  print(name);
+  print(age);
+  print(height);
+  print(isStudent);
+  print(hobbies);
+}
 
-As a beginner, I selected Application to create a standard Flutter application.
+2. Variables in Dart
 
-3. Install and Configure Android Studio
+Variables are used to store data that can be accessed and manipulated throughout a program.
 
-I also installed Android Studio to prepare my development environment for Android application development.
+Example
+dart
+void main() {
+  String name = "David";
+  int age = 25;
 
-After installation, I ensured that the following components were available:
+  print(name);
+  print(age);
+}
 
-Android SDK
-Android SDK Platform
-Android SDK Command-line Tools
-Android SDK Build-Tools
-Android Emulator
 
-Important: I ensured that the Android SDK Command-line Tools were enabled through Android Studio's SDK Manager.
+Dart also supports type inference using the var keyword.
 
-How to Access the SDK Manager
-Open Android Studio.
-Navigate to Tools → SDK Manager.
-Select the SDK Tools tab.
-Locate and enable Android SDK Command-line Tools (latest).
-Click Apply to install the selected components.
-4. Install Useful VS Code Extensions
+dart
+var country = "Nigeria";
+var year = 2026;
 
-To improve my Flutter development experience, I installed some additional VS Code extensions.
 
-Extension	Purpose
-Flutter	Flutter development support
-Dart	Dart language support
-Error Lens	Highlights errors and warnings directly in the editor
-BLoC	Provides support for the BLoC state management pattern
+Dart automatically determines the variable types from their initial values.
 
-These extensions help improve productivity, code readability, debugging, and overall development workflow.
+3. The final and const Keywords
 
-5. Flutter Commands I Explored
+Dart provides final and const for declaring variables that cannot be reassigned.
 
-I explored some basic Flutter commands to understand how to manage and run Flutter projects.
+The final Keyword
 
-Command	Function
-flutter doctor	Checks the Flutter development environment and identifies missing dependencies.
-flutter --version	Displays the installed Flutter SDK version.
-flutter --help	Displays available Flutter commands and usage information.
-flutter create project_name	Creates a new Flutter project.
-flutter run	Runs a Flutter application on a connected device or emulator.
-flutter devices	Lists available connected devices and emulators.
-flutter pub get	Downloads project dependencies listed in pubspec.yaml.
-flutter clean	Removes generated build files and cached project artifacts.
-flutter analyze	Analyzes Dart code for potential errors and issues.
-flutter upgrade	Updates the Flutter SDK to the latest available version on its release channel.
-where flutter	Displays the location of the Flutter executable on Windows.
+A final variable can only be assigned once. Its value can be determined at runtime.
 
-Note: which flutter is commonly used on Linux and macOS. On Windows Command Prompt or PowerShell, use where flutter instead.
+dart
+void main() {
+  final currentTime = DateTime.now();
 
-6. Understanding Flutter Doctor
+  print(currentTime);
+}
 
-The flutter doctor command is particularly important because it checks whether the development environment is properly configured.
+The const Keyword
 
-Run the Following Command
+A const variable must have a value that is known at compile time.
+
+dart
+void main() {
+  const pi = 3.14159;
+  const country = "Nigeria";
+
+  print(pi);
+  print(country);
+}
+
+Difference Between final and const
+final	const
+Assigned only once	Assigned only once
+Can hold runtime values	Requires compile-time constant values
+Initialized once	Constant value determined at compile time
+4. Understanding Compile Time and Runtime
+
+These are two important stages in program execution.
+
+Compile Time:
+
+This refers to the stage when code is checked and compiled before execution.
+
+Runtime:
+
+This refers to the period when the program is actually running.
+
+Example
+dart
+void main() {
+  const age = 25;
+
+  final currentDate = DateTime.now();
+
+  print(age);
+  print(currentDate);
+}
+
+
+Here:
+
+age is a compile-time constant.
+currentDate gets its value at runtime.
+5. Dart Code Formatting
+
+Dart provides a built-in formatting tool called dart format.
+
+It automatically organizes Dart code by applying consistent indentation, spacing, and line breaks.
+
+Before Formatting
+dart
+void main(){
+String name="David";
+print(name);
+}
+
+After Formatting
+dart
+void main() {
+  String name = "David";
+  print(name);
+}
+
+Command-Line Formatting
+
+To format Dart files in the current project directory, run:
+
 bash
-flutter doctor
+dart format .
 
 
-Flutter Doctor displays the status of installed development tools.
-
-Understanding the Results
-[✓] – Everything is configured correctly.
-[!] – A warning indicates that something may need attention.
-[✗] – An issue or missing dependency has been detected.
-
-You should ensure that Flutter and the platforms you intend to target are properly configured.
-
-For example, Android development requires the relevant Android SDK tools and licenses.
-
-Accepting Android SDK Licenses
-
-To accept Android SDK licenses, run:
+To format a specific Dart file:
 
 bash
-flutter doctor --android-licenses
+dart format lib/main.dart
+
+6. Functions in Dart
+
+Functions are reusable blocks of code designed to perform specific tasks.
+
+They help organize code, reduce repetition, and make programs easier to maintain.
+
+Example
+dart
+void greet() {
+  print("Hello, welcome to Dart!");
+}
+
+void main() {
+  greet();
+}
 
 
-Follow the prompts to accept the licenses.
+In this example, greet() is a function that prints a welcome message.
 
-7. Understanding Flutter Terminal Interactive Keys
+7. Return Values in Functions
 
-While running Flutter commands, particularly flutter run, the terminal may display interactive commands that allow you to control the running application.
+Functions can return values after performing an operation.
 
-Some commonly used keys include:
+The return type specifies the kind of value a function is expected to return.
 
-Key	Function
-r	Performs a hot reload, applying code changes without restarting the application.
-R	Performs a hot restart, restarting the application and resetting its state.
-h	Displays a list of available interactive commands.
-q	Quits the running application and terminates the Flutter run session.
-d	Detaches Flutter from the application while allowing the application to continue running.
-c	Clears the terminal screen.
-w	Dumps the widget hierarchy to the console (where supported).
+Example
+dart
+int addNumbers() {
+  return 10 + 20;
+}
 
-Important: These interactive keys are available when Flutter is running in an interactive terminal session. They are not standalone Flutter commands.
+void main() {
+  print(addNumbers());
+}
 
-8. Useful Learning Resources
 
-The following resources will be useful throughout my Flutter development journey:
+Output:
 
-Flutter Official Documentation
-Flutter Installation Guide
+text
+30
+
+
+Another example using parameters:
+
+dart
+int addNumbers(int a, int b) {
+  return a + b;
+}
+
+void main() {
+  print(addNumbers(10, 20));
+}
+
+
+Output:
+
+text
+30
+
+8. Understanding the void Keyword
+
+The void keyword indicates that a function does not return a value.
+
+Example
+dart
+void greet() {
+  print("Hello Dart!");
+}
+
+void main() {
+  greet();
+}
+
+Difference Between void and Other Return Types
+void: Indicates that the function does not return a value.
+int: Returns an integer.
+String: Returns a string.
+double: Returns a decimal number.
+bool: Returns a boolean value.
+9. Function Shorthand (Arrow Functions)
+
+Dart supports arrow syntax (=>) for writing concise functions.
+
+It is particularly useful for functions that contain a single expression.
+
+Regular Function
+dart
+int addNumbers(int a, int b) {
+  return a + b;
+}
+
+Arrow Function
+dart
+int addNumbers(int a, int b) => a + b;
+
+
+Both examples perform the same operation.
+
+Another example:
+
+dart
+void greet() => print("Hello Dart!");
+
+💻 Key Dart Commands
+Command	Description
+dart --version	Displays the installed Dart SDK version.
+dart --help	Displays available Dart commands.
+dart format .	Formats Dart files in the current directory and subdirectories.
+dart format lib/main.dart	Formats a specific Dart file.
+dart analyze	Analyzes Dart code for potential issues.
+🎯 Key Takeaways
+
+Through this introductory lesson, I learned:
+
+How to work with different Dart data types.
+How to declare and use variables.
+The differences between final and const.
+The meaning of compile time and runtime.
+How to format Dart code using the command line.
+How to create and use functions.
+How functions return values.
+How to use the void keyword.
+How to write concise functions using arrow syntax.
+🚀 What's Next?
+
+My next learning goals are to explore:
+
+Operators and expressions.
+Conditional statements.
+Loops.
+Null safety.
+Classes and objects.
+Constructors.
+Object-oriented programming.
+Asynchronous programming.
+
+This is another step forward in my journey towards becoming proficient in Dart and Flutter development.
+
+Learning, practising, and building one concept at a time!
+
+Resources
 Dart Official Documentation
-Android Studio Download
-Visual Studio Code
-Flutter Widget Catalog
-Conclusion
-
-Setting up Flutter on Windows involved installing Git, VS Code, the Flutter SDK, and Android Studio, as well as configuring the necessary Android SDK tools.
-
-I also explored useful VS Code extensions, Flutter terminal commands, and interactive terminal shortcuts.
-
-This setup marks the beginning of my Flutter development journey. I look forward to learning more about Dart, Flutter widgets, state management (particularly BLoC), UI development, and building functional cross-platform applications.
-
-Follow Me as We Learn Together! 🤝
-
-This is just the beginning of my Flutter development journey!
-
-I'll be documenting my progress, sharing what I learn, exploring new concepts, and building projects along the way.
-
-Follow along as we learn, grow, and build amazing things together. Happy coding! 🚀
+Dart Language Tour
+Dart Documentation
+Flutter Official Documentation
